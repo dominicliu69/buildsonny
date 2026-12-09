@@ -16,8 +16,7 @@ Coding agents and search often find platforms via **GitHub / npm**. This reposit
 
 ## Honest today
 
-- Winnings stay in the **platform balance** (reuse for listing/entry). Bank cash-out is not shipped yet.
-- Stage prize pools are recorded, not paid out yet.
+- Winnings stay in the **platform balance** (reuse for listing/entry).
 - Listing and entry fees are **$0** in the test period.
 - Homepage / catalog `finishedMatches` counts finished matches only.
 

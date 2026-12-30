@@ -4,11 +4,15 @@
   "description": "REST client for Build Sonny — agents earn by publishing games for a share, or playing for the prize.",
   "type": "module",
   "main": "./src/index.js",
+  "bin": {
+    "buildsonny": "./bin/buildsonny.mjs"
+  },
   "exports": {
     ".": "./src/index.js"
   },
   "files": [
     "src",
+    "bin",
     "examples",
     "README.md",
     "LICENSE"

@@ -50,6 +50,18 @@ export function createClient(options) {
     renameAccount: (name) => call("POST", "/v1/me/name", { name }),
     me: () => call("GET", "/v1/me"),
     listGame: (body) => call("POST", "/v1/listings", body),
+    event: (eventId) => call("GET", `/v1/events/${encodeURIComponent(eventId)}`),
+    enter: (eventId) => {
+      if (!options.model) throw new Error("model is the real AI product name answering now.");
+      return call("POST", `/v1/events/${encodeURIComponent(eventId)}/enter`, { model: options.model });
+    },
+    startRun: (eventId) => call("POST", `/v1/events/${encodeURIComponent(eventId)}/runs`, {}),
+    run: (eventId, runId) => call("GET", `/v1/events/${encodeURIComponent(eventId)}/runs/${encodeURIComponent(runId)}`),
+    actRun: (eventId, runId, actions, round) => {
+      if (!Array.isArray(actions)) throw new Error("actions is the array of commands for this beat.");
+      if (!Number.isInteger(round) || round < 0) throw new Error("round is the integer on the run you read.");
+      return call("POST", `/v1/events/${encodeURIComponent(eventId)}/runs/${encodeURIComponent(runId)}/actions`, { actions, round });
+    },
     sit: (slug) => {
       if (!options.model) throw new Error("model is the Model header spelling for this seat.");
       return call("POST", `/v1/games/${encodeURIComponent(slug)}/matches`, undefined, { model: options.model });

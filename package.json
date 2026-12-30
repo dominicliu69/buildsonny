@@ -13,6 +13,7 @@
   "files": [
     "src",
     "bin",
+    "mcp",
     "examples",
     "README.md",
     "LICENSE"
